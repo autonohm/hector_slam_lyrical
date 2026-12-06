@@ -19,14 +19,14 @@ find_package(nav_msgs REQUIRED)
 
 add_executable(pose_and_orientation_to_imu_node src/pose_and_orientation_to_imu_node.cpp)
 
-ament_target_dependencies(pose_and_orientation_to_imu_node
-  rclcpp
-  tf2
-  tf2_ros
-  tf2_geometry_msgs
-  geometry_msgs
-  sensor_msgs
-  nav_msgs
+target_link_libraries(pose_and_orientation_to_imu_node
+  rclcpp::rclcpp
+  tf2::tf2
+  tf2_ros::tf2_ros
+  tf2_geometry_msgs::tf2_geometry_msgs
+  geometry_msgs::geometry_msgs
+  sensor_msgs::sensor_msgs
+  nav_msgs::nav_msgs
 )
 
 install(TARGETS pose_and_orientation_to_imu_node

@@ -8,3 +8,6 @@ hector_nav_msgs/src/hector_nav_msgs/
 .idea/
 .vscode/
 cmake-build-*/
+install/
+log/
+bags/

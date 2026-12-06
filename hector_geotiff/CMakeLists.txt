@@ -22,37 +22,43 @@ find_package(Eigen3 REQUIRED)
 include_directories(include)
 
 add_library(geotiff_writer src/geotiff_writer/geotiff_writer.cpp)
-ament_target_dependencies(geotiff_writer
-  hector_map_tools
-  hector_nav_msgs
-  nav_msgs
-  pluginlib
-  rclcpp
-  std_msgs
-  Eigen3
+target_link_libraries(geotiff_writer
+  hector_nav_msgs::hector_nav_msgs
+  nav_msgs::nav_msgs
+  pluginlib::pluginlib
+  rclcpp::rclcpp
+  std_msgs::std_msgs
+  Eigen3::Eigen
+  Qt5::Widgets
 )
-target_link_libraries(geotiff_writer Qt5::Widgets)
+target_include_directories(geotiff_writer PRIVATE
+  ${hector_map_tools_INCLUDE_DIRS}
+)
 
 add_executable(geotiff_saver src/geotiff_saver.cpp)
 target_link_libraries(geotiff_saver geotiff_writer)
-ament_target_dependencies(geotiff_saver
-  hector_map_tools
-  hector_nav_msgs
-  nav_msgs
-  pluginlib
-  rclcpp
-  std_msgs
+target_link_libraries(geotiff_saver
+  hector_nav_msgs::hector_nav_msgs
+  nav_msgs::nav_msgs
+  pluginlib::pluginlib
+  rclcpp::rclcpp
+  std_msgs::std_msgs
+)
+target_include_directories(geotiff_saver PRIVATE
+  ${hector_map_tools_INCLUDE_DIRS}
 )
 
 add_executable(geotiff_node src/geotiff_node.cpp)
-target_link_libraries(geotiff_node geotiff_writer)
-ament_target_dependencies(geotiff_node
-  hector_map_tools
-  hector_nav_msgs
-  nav_msgs
-  pluginlib
-  rclcpp
-  std_msgs
+target_link_libraries(geotiff_node
+  hector_nav_msgs::hector_nav_msgs
+  nav_msgs::nav_msgs
+  pluginlib::pluginlib
+  rclcpp::rclcpp
+  std_msgs::std_msgs
+  geotiff_writer
+)
+target_include_directories(geotiff_node PRIVATE
+  ${hector_map_tools_INCLUDE_DIRS}
 )
 
 install(TARGETS geotiff_writer

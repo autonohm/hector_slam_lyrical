@@ -42,7 +42,7 @@
 #include <hector_nav_msgs/srv/get_robot_trajectory.hpp>
 #include <hector_nav_msgs/srv/get_recovery_info.hpp>
 
-#include <tf2/utils.h>
+#include <tf2/utils.hpp>
 
 #include <algorithm>
 #include <chrono>

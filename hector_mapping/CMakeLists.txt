@@ -27,6 +27,7 @@ find_package(hector_marker_drawing REQUIRED)
 find_package(hector_map_tools REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(Boost REQUIRED COMPONENTS thread)
+find_package(sensor_msgs)
 
 # Generate messages and services
 rosidl_generate_interfaces(${PROJECT_NAME}
@@ -54,20 +55,23 @@ add_executable(hector_mapping_node
   src/PoseInfoContainer.h
 )
 
-ament_target_dependencies(hector_mapping_node
-  rclcpp
-  nav_msgs
-  visualization_msgs
-  tf2
-  tf2_ros
-  tf2_geometry_msgs
-  message_filters
-  laser_geometry
-  std_srvs
-  Eigen3
-  hector_nav_msgs
-  hector_marker_drawing
-  hector_map_tools
+target_link_libraries(hector_mapping_node
+  rclcpp::rclcpp
+  nav_msgs::nav_msgs
+  visualization_msgs::visualization_msgs
+  tf2::tf2
+  tf2_ros::tf2_ros
+  tf2_geometry_msgs::tf2_geometry_msgs
+  message_filters::message_filters
+  laser_geometry::laser_geometry
+  std_srvs::std_srvs
+  Eigen3::Eigen
+  hector_nav_msgs::hector_nav_msgs
+  sensor_msgs::sensor_msgs
+)
+target_include_directories(hector_mapping_node PRIVATE
+  ${hector_map_tools_INCLUDE_DIRS}
+  ${hector_marker_drawing_INCLUDE_DIRS}
 )
 
 # Link against generated message interfaces

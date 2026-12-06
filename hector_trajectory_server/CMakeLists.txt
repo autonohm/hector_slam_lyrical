@@ -22,14 +22,16 @@ find_package(tf2_geometry_msgs REQUIRED)
 # Build executable
 add_executable(hector_trajectory_server src/hector_trajectory_server.cpp)
 
-ament_target_dependencies(hector_trajectory_server
-  rclcpp
-  hector_nav_msgs
-  nav_msgs
-  hector_map_tools
-  tf2
-  tf2_ros
-  tf2_geometry_msgs
+target_link_libraries(hector_trajectory_server
+  rclcpp::rclcpp
+  hector_nav_msgs::hector_nav_msgs
+  nav_msgs::nav_msgs
+  tf2::tf2
+  tf2_ros::tf2_ros
+  tf2_geometry_msgs::tf2_geometry_msgs
+)
+target_include_directories(hector_trajectory_server PRIVATE
+  ${hector_map_tools_INCLUDE_DIRS}
 )
 
 # Install

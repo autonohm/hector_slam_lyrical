@@ -17,18 +17,26 @@ find_package(nav_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
+find_package(eigen3_cmake_module REQUIRED)
+find_package(Eigen3 REQUIRED)
+find_package(visualization_msgs REQUIRED)
+find_package(sensor_msgs)
 
 add_executable(hector_map_server src/hector_map_server.cpp)
 
-ament_target_dependencies(hector_map_server
-  rclcpp
-  hector_map_tools
-  hector_marker_drawing
-  hector_nav_msgs
-  nav_msgs
-  tf2
-  tf2_ros
-  tf2_geometry_msgs
+target_link_libraries(hector_map_server
+  hector_nav_msgs::hector_nav_msgs
+  nav_msgs::nav_msgs
+  tf2::tf2
+  tf2_ros::tf2_ros
+  tf2_geometry_msgs::tf2_geometry_msgs
+  Eigen3::Eigen
+  visualization_msgs::visualization_msgs
+  sensor_msgs::sensor_msgs
+)
+target_include_directories(hector_map_server PRIVATE
+  ${hector_map_tools_INCLUDE_DIRS}
+  ${hector_marker_drawing_INCLUDE_DIRS}
 )
 
 install(TARGETS hector_map_server

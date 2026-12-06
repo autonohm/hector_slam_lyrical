@@ -10,20 +10,20 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(Qt5 COMPONENTS Widgets REQUIRED)
 find_package(hector_geotiff REQUIRED)
 find_package(hector_nav_msgs REQUIRED)
 find_package(pluginlib REQUIRED)
-find_package(Qt5 COMPONENTS Widgets REQUIRED)
 
 include_directories(${hector_geotiff_INCLUDE_DIRS})
 
 add_library(hector_geotiff_plugins SHARED src/trajectory_geotiff_plugin.cpp)
 
-ament_target_dependencies(hector_geotiff_plugins
-  rclcpp
-  hector_geotiff
-  hector_nav_msgs
-  pluginlib
+target_link_libraries(hector_geotiff_plugins
+  rclcpp::rclcpp
+  hector_geotiff::geotiff_writer
+  hector_nav_msgs::hector_nav_msgs
+  pluginlib::pluginlib
 )
 
 install(TARGETS hector_geotiff_plugins

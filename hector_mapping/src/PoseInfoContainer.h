@@ -29,7 +29,7 @@
 #ifndef POSE_INFO_CONTAINER_H__
 #define POSE_INFO_CONTAINER_H__
 
-#include <tf2/transform_datatypes.h>
+#include <tf2/transform_datatypes.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <geometry_msgs/msg/pose_with_covariance_stamped.hpp>

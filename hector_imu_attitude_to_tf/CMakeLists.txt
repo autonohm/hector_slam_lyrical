@@ -17,12 +17,12 @@ find_package(tf2_geometry_msgs REQUIRED)
 
 add_executable(hector_imu_attitude_to_tf_node src/imu_attitude_to_tf_node.cpp)
 
-ament_target_dependencies(hector_imu_attitude_to_tf_node
-  rclcpp
-  sensor_msgs
-  tf2
-  tf2_ros
-  tf2_geometry_msgs
+target_link_libraries(hector_imu_attitude_to_tf_node
+  rclcpp::rclcpp
+  sensor_msgs::sensor_msgs
+  tf2::tf2
+  tf2_ros::tf2_ros
+  tf2_geometry_msgs::tf2_geometry_msgs
 )
 
 install(TARGETS hector_imu_attitude_to_tf_node

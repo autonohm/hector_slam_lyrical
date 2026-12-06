@@ -11,24 +11,27 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(ament_cmake REQUIRED)
 find_package(cv_bridge REQUIRED)
 find_package(geometry_msgs REQUIRED)
-find_package(hector_map_tools REQUIRED)
 find_package(image_transport REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(eigen3_cmake_module REQUIRED)
 find_package(Eigen3 REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(hector_map_tools REQUIRED)
 
 add_executable(map_to_image_node src/map_to_image_node.cpp)
 
-ament_target_dependencies(map_to_image_node
-  rclcpp
-  cv_bridge
-  geometry_msgs
-  hector_map_tools
-  image_transport
-  nav_msgs
-  sensor_msgs
-  Eigen3
+target_link_libraries(map_to_image_node
+  rclcpp::rclcpp
+  cv_bridge::cv_bridge
+  geometry_msgs::geometry_msgs
+  image_transport::image_transport
+  nav_msgs::nav_msgs
+  sensor_msgs::sensor_msgs
+  Eigen3::Eigen
+)
+target_include_directories(map_to_image_node PRIVATE
+  ${hector_map_tools_INCLUDE_DIRS}
 )
 
 install(TARGETS map_to_image_node

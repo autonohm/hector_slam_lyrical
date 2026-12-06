@@ -33,7 +33,7 @@
 #include <nav_msgs/msg/map_meta_data.hpp>
 #include <memory>
 
-#include<Eigen/Core>
+#include <Eigen/Core>
 
 class HectorMapTools{
 public:
